@@ -1,0 +1,18 @@
+model Notification {
+    id        Int      @id @default(autoincrement())
+    title     String
+    message   String
+    isRead    Boolean  @default(false)
+    createdAt DateTime @default(now())
+
+    userId Int
+    user   User @relation(fields: [userId], references: [id])
+
+    requestId Int?
+    request   Request? @relation(fields: [requestId], references: [id])
+
+    teamId Int?
+    team   Teams? @relation(fields: [teamId], references: [id])
+
+    changedByUserId Int?
+}

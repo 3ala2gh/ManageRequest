@@ -1,0 +1,19 @@
+model RequestStatusTransition {
+    id Int @id @default(autoincrement())
+
+    fromStatusId Int
+    fromStatus   RequestStatus @relation("FromStatus", fields: [fromStatusId], references: [id], onDelete: Cascade)
+
+    toStatusId Int
+    toStatus   RequestStatus @relation("ToStatus", fields: [toStatusId], references: [id], onDelete: Cascade)
+
+    permissionId Int?
+    permission   Permission? @relation(fields: [permissionId], references: [id], onDelete: SetNull)
+
+    createdAt DateTime @default(now())
+
+    @@unique([fromStatusId, toStatusId, permissionId])
+    @@index([fromStatusId])
+    @@index([toStatusId])
+    @@index([permissionId])
+}

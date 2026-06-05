@@ -1,0 +1,31 @@
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum Type {
+  BUG
+  IMPROVEMENT
+}
+
+enum Roles {
+  SUPER_ADMIN
+  CLIENT
+}
+
+enum invitationStatus {
+  PENDING
+  ACTIVE
+}
+
+enum clientRequestStatus {
+  COMPLETED
+  ACTIVE
+}
+
+enum IsALLRequestDone {
+  COMPLETED
+  ACTIVE
+}

@@ -1,0 +1,18 @@
+model RequestNoteMention {
+    id Int @id @default(autoincrement())
+
+    requestNoteId Int
+    requestNote   RequestNote @relation(fields: [requestNoteId], references: [id], onDelete: Cascade)
+
+    mentionedUserId Int
+    mentionedUser   User @relation("MentionedUser", fields: [mentionedUserId], references: [id], onDelete: Cascade)
+
+    mentionedByUserId Int
+    mentionedByUser   User @relation("MentionedByUser", fields: [mentionedByUserId], references: [id], onDelete: Cascade)
+
+    createdAt DateTime @default(now())
+
+    @@unique([requestNoteId, mentionedUserId])
+    @@index([mentionedUserId])
+    @@index([mentionedByUserId])
+}

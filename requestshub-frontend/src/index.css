@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+
+--color-primaryBlack: rgb(16, 24, 41);
+--color-secondaryBlack: rgb(70, 85, 101);
+--color-gray: rgb(129, 130, 130);
+
+ 
+   
+ 
+  --color-primaryBlack: var(--color-slate-900);
+--color-secondaryBlack: var(--color-slate-500);
+
+
+
+--color-primaryRed:var(--color-red-600);
+
+--color-primaryOrange:var(--color-orange-600);
+
+--color-primaryBlue:var(--color-blue-600);
+--color-secondaryBlue:var(--color-blue-100);
+
+--color-gray:var(--color-gray-50);
+
+--color-primaryGreen:var(--color-green-500);
+--color-secondaryGreen:var(--color-green-300);
+
+
+
+--color-white: #FFFFFF;
+--font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.input {
+@apply w-full border rounded px-3 py-2 mt-1;
+}
+
+.btn-primary {
+@apply bg-blue-600 text-white px-4 py-2 rounded;
+}
+
+.btn-secondary {
+@apply border px-4 py-2 rounded;
+}
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+display: none;
+}
+
+.reqdash-scrollbar {
+scrollbar-width: auto;
+scrollbar-color: #9ca3af #f3f4f6;
+}
+
+.reqdash-scrollbar::-webkit-scrollbar {
+width: 12px;
+height: 12px;
+}
+
+.reqdash-scrollbar::-webkit-scrollbar-track {
+background: #f3f4f6;
+border-radius: 9999px;
+}
+
+.reqdash-scrollbar::-webkit-scrollbar-thumb {
+background: #9ca3af;
+border-radius: 9999px;
+}

@@ -1,0 +1,21 @@
+model RequestStatusHistory {
+    id Int @id @default(autoincrement())
+
+    requestId Int
+    request   Request @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+    fromStatusId Int?
+    fromStatus   RequestStatus? @relation("HistoryFromStatus", fields: [fromStatusId], references: [id])
+
+    toStatusId Int
+    toStatus   RequestStatus @relation("HistoryToStatus", fields: [toStatusId], references: [id])
+
+    changedByUserId Int
+    changedByUser   User @relation(fields: [changedByUserId], references: [id])
+
+    createdAt DateTime @default(now())
+
+    @@index([requestId])
+    @@index([changedByUserId])
+    @@index([toStatusId])
+}

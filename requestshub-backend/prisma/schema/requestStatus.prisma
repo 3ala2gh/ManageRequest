@@ -1,0 +1,12 @@
+model RequestStatus {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+
+  requests Request[]
+
+  fromTransitions RequestStatusTransition[] @relation("FromStatus")
+  toTransitions   RequestStatusTransition[] @relation("ToStatus")
+
+  historyFrom RequestStatusHistory[] @relation("HistoryFromStatus")
+  historyTo   RequestStatusHistory[] @relation("HistoryToStatus")
+}

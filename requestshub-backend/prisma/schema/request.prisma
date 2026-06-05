@@ -1,0 +1,32 @@
+model Request {
+  id           Int    @id @default(autoincrement())
+  requestType  Type
+  requestTitle String
+
+  userId Int?
+  user   User? @relation(fields: [userId], references: [id])
+
+  priority               Priority
+  moreInformation        String?
+  attachment             String?
+  attachmentOriginalName String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  history RequestStatusHistory[]
+  notes   RequestNote[]
+
+  statusId Int
+  status   RequestStatus @relation(fields: [statusId], references: [id])
+
+  pages ClientPages[]
+
+  clientId Int
+  client   Client @relation(fields: [clientId], references: [id])
+
+  notification Notification[]
+
+  @@index([clientId])
+  @@index([statusId])
+}

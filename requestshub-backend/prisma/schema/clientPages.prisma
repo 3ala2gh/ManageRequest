@@ -1,0 +1,9 @@
+model ClientPages {
+  id       Int       @id @default(autoincrement())
+  pageName String
+  clientId Int
+  client   Client    @relation(fields: [clientId], references: [id])
+  requests Request[]
+
+  @@unique([clientId, pageName])
+}

@@ -1,0 +1,17 @@
+model Client {
+  id               Int              @id @default(autoincrement())
+  projectName      String
+  updatedAt        DateTime         @updatedAt
+  createdAt        DateTime         @default(now())
+  userId           Int              @unique()
+  user             User             @relation(fields: [userId], references: [id])
+  invitationStatus invitationStatus @default(PENDING)
+  isAllRequestDone IsALLRequestDone @default(COMPLETED)
+
+  teamId   Int?
+  team     Teams?        @relation(fields: [teamId], references: [id])
+  requests Request[]
+  pages    ClientPages[]
+
+  @@index([projectName])
+}
